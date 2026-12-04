@@ -1,7 +1,7 @@
 -- ======================================================================
 -- ===   Sql Script for Database : Portfolio Trader
 -- ===
--- === Build : 355
+-- === Build : 357
 -- ======================================================================
 
 CREATE TABLE portfolio
@@ -125,21 +125,22 @@ CREATE TABLE trading_position
 
 CREATE TABLE trade
   (
-    id                     bigint        auto_increment,
-    trading_system_id      int           not null,
-    trade_type             char(2)       not null,
-    entry_date             datetime      not null,
-    entry_price            double        not null,
-    entry_label            varchar(64),
-    exit_date              datetime,
-    exit_price             double,
-    exit_label             varchar(64),
-    gross_return           double,
-    max_contracts          int           not null,
-    entry_date_at_broker   datetime,
-    entry_price_at_broker  double,
-    exit_date_at_broker    datetime,
-    exit_price_at_broker   double,
+    id                         bigint        auto_increment,
+    trading_system_id          int           not null,
+    trade_type                 char(2)       not null,
+    entry_date                 datetime      not null,
+    entry_price                double        not null,
+    entry_label                varchar(64),
+    exit_date                  datetime,
+    exit_price                 double,
+    exit_label                 varchar(64),
+    gross_return_per_contract  double,
+    gross_return_total         double,
+    max_contracts              int           not null,
+    entry_date_at_broker       datetime,
+    entry_price_at_broker      double,
+    exit_date_at_broker        datetime,
+    exit_price_at_broker       double,
 
     primary key(id),
 
@@ -155,8 +156,7 @@ CREATE TABLE equity_bar
   (
     trade_id      bigint     not null,
     date          datetime   not null,
-    gross_return  double     not null,
-    contracts     int        not null
+    gross_return  double     not null
   )
  ENGINE = InnoDB partition by hash(trade_id) partitions 16;
 
