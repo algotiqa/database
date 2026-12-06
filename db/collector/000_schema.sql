@@ -1,7 +1,7 @@
 -- ======================================================================
 -- ===   Sql Script for Database : Data Collector
 -- ===
--- === Build : 353
+-- === Build : 359
 -- ======================================================================
 
 CREATE TABLE data_product
@@ -19,6 +19,7 @@ CREATE TABLE data_product
     rollover_trigger        varchar(16),
     trading_session_id      int           not null,
     trading_session_config  text          not null,
+    last_sync               datetime      not null,
 
     primary key(id),
     unique(username,connection_code,symbol)
