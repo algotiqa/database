@@ -1,7 +1,7 @@
 -- ======================================================================
 -- ===   Sql Script for Database : Event Store
 -- ===
--- === Build : 353
+-- === Build : 361
 -- ======================================================================
 
 CREATE TABLE event
@@ -13,6 +13,7 @@ CREATE TABLE event
     title       VARCHAR(64)      not null,
     message     VARCHAR(512),
     parameters  VARBINARY(500),
+    viewed      TINYINT          not null,
 
     primary key(id)
   )
