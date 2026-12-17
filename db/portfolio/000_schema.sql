@@ -1,7 +1,7 @@
 -- ======================================================================
 -- ===   Sql Script for Database : Portfolio Trader
 -- ===
--- === Build : 362
+-- === Build : 364
 -- ======================================================================
 
 CREATE TABLE portfolio
@@ -212,15 +212,16 @@ CREATE INDEX daily_returnIDX1 ON daily_return(trading_system_id);
 
 CREATE TABLE allocation
   (
-    id                  int        auto_increment,
-    portfolio_id        int        not null,
-    run_date            datetime   not null,
-    run_type            char(1)    not null,
-    status              char(1)    not null,
-    account_perc        smallint   not null,
-    max_margin_perc     smallint   not null,
-    correlation_period  int        not null,
-    account_capital     double     not null,
+    id                  int           auto_increment,
+    username            varchar(32)   not null,
+    portfolio_id        int           not null,
+    run_date            datetime      not null,
+    run_type            char(1)       not null,
+    status              char(1)       not null,
+    account_perc        smallint      not null,
+    max_margin_perc     smallint      not null,
+    correlation_period  int           not null,
+    account_capital     double        not null,
     report              longtext,
 
     primary key(id),
@@ -229,7 +230,7 @@ CREATE TABLE allocation
   )
  ENGINE = InnoDB ;
 
-CREATE INDEX allocationIDX1 ON allocation(portfolio_id);
+CREATE INDEX allocationIDX1 ON allocation(username,portfolio_id);
 
 -- ======================================================================
 
