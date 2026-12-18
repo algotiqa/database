@@ -2,8 +2,8 @@
 
 <project version="2">
 	<attribs>
-		<attrib name="build">364</attrib>
-		<attrib name="serial">80807</attrib>
+		<attrib name="build">365</attrib>
+		<attrib name="serial">81257</attrib>
 	</attribs>
 	<database>
 		<attribs>
@@ -11110,7 +11110,7 @@ group by trading_system_id,trade_id</attrib>
 						<attrib name="onDelete">n</attrib>
 						<attrib name="onUpdate">n</attrib>
 						<attrib name="refTable">0</attrib>
-						<attrib name="type">6</attrib>
+						<attrib name="type">32779</attrib>
 					</attribs>
 					<modsConfig/>
 				</field>
@@ -11139,7 +11139,7 @@ group by trading_system_id,trade_id</attrib>
 						<attrib name="onDelete">n</attrib>
 						<attrib name="onUpdate">n</attrib>
 						<attrib name="refTable">0</attrib>
-						<attrib name="type">6</attrib>
+						<attrib name="type">32779</attrib>
 					</attribs>
 					<modsConfig/>
 				</field>

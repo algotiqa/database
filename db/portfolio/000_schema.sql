@@ -1,7 +1,7 @@
 -- ======================================================================
 -- ===   Sql Script for Database : Portfolio Trader
 -- ===
--- === Build : 364
+-- === Build : 365
 -- ======================================================================
 
 CREATE TABLE portfolio
@@ -218,8 +218,8 @@ CREATE TABLE allocation
     run_date            datetime      not null,
     run_type            char(1)       not null,
     status              char(1)       not null,
-    account_perc        smallint      not null,
-    max_margin_perc     smallint      not null,
+    account_perc        double        not null,
+    max_margin_perc     double        not null,
     correlation_period  int           not null,
     account_capital     double        not null,
     report              longtext,
