@@ -1,7 +1,7 @@
 -- ======================================================================
 -- ===   Sql Script for Database : Inventory Server
 -- ===
--- === Build : 362
+-- === Build : 367
 -- ======================================================================
 
 CREATE TABLE trading_session
@@ -140,8 +140,6 @@ CREATE TABLE portfolio
     account_perc        double        not null,
     max_margin_perc     double        not null,
     correlation_period  int           not null,
-    period_type         char(2)       not null,
-    run_period          int           not null,
     paused              tinyint       not null,
     created_at          datetime      not null,
     updated_at          datetime,

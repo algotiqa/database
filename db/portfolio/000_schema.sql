@@ -1,7 +1,7 @@
 -- ======================================================================
 -- ===   Sql Script for Database : Portfolio Trader
 -- ===
--- === Build : 365
+-- === Build : 367
 -- ======================================================================
 
 CREATE TABLE portfolio
@@ -12,8 +12,6 @@ CREATE TABLE portfolio
     account_perc             double          not null,
     max_margin_perc          double          not null,
     correlation_period       int             not null,
-    period_type              char(2)         not null,
-    run_period               int             not null,
     paused                   tinyint         not null,
     builder_name             varchar(16)     not null,
     builder_config           varchar(1024)   not null,
@@ -79,6 +77,7 @@ CREATE TABLE trading_system
     in_sample_from        int             not null,
     in_sample_to          int             not null,
     engine_code           varchar(16)     not null,
+    sampling_type         varchar(16)     not null,
 
     primary key(id),
 

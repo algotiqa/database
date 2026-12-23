@@ -2,8 +2,8 @@
 
 <project version="2">
 	<attribs>
-		<attrib name="build">365</attrib>
-		<attrib name="serial">81257</attrib>
+		<attrib name="build">367</attrib>
+		<attrib name="serial">81483</attrib>
 	</attribs>
 	<database>
 		<attribs>
@@ -1354,6 +1354,13 @@ LEFT JOIN data_product   ON trading_system.data_product_id    = data_product.id
 LEFT JOIN broker_product ON trading_system.broker_product_id  = broker_product.id 
 LEFT JOIN connection     ON account.connection_id             = connection.id 
 WHERE (trading_system.portfolio_id &lt;&gt; 4 OR trading_system.portfolio_id IS NULL) AND trading_system.finalized = 1 AND trading_system.engine_code = 'external'</attrib>
+				</attribs>
+				<modsConfig/>
+			</query>
+			<query>
+				<attribs>
+					<attrib name="name">Drop</attrib>
+					<attrib name="sqlCode">ALTER TABLE portfolio drop column period_type</attrib>
 				</attribs>
 				<modsConfig/>
 			</query>
@@ -5444,62 +5451,6 @@ WHERE (trading_system.portfolio_id &lt;&gt; 4 OR trading_system.portfolio_id IS 
 						<attrib name="comment"/>
 						<attrib name="matchType">s</attrib>
 						<attrib name="refField">0</attrib>
-						<attrib name="name">period_type</attrib>
-						<attrib name="id">78872</attrib>
-						<attrib name="onDelete">n</attrib>
-						<attrib name="onUpdate">n</attrib>
-						<attrib name="refTable">0</attrib>
-						<attrib name="type">21343</attrib>
-					</attribs>
-					<modsConfig/>
-				</field>
-				<field>
-					<fieldAttribs>
-						<attribs>
-							<attrib name="86">false</attrib>
-							<attrib name="85">false</attrib>
-							<attrib name="84">false</attrib>
-							<attrib name="83">false</attrib>
-							<attrib name="17">true</attrib>
-							<attrib name="16">false</attrib>
-							<attrib name="15">false</attrib>
-							<attrib name="339"/>
-							<attrib name="338">false</attrib>
-							<attrib name="340">false</attrib>
-						</attribs>
-					</fieldAttribs>
-					<attribs>
-						<attrib name="comment"/>
-						<attrib name="matchType">s</attrib>
-						<attrib name="refField">0</attrib>
-						<attrib name="name">run_period</attrib>
-						<attrib name="id">73978</attrib>
-						<attrib name="onDelete">n</attrib>
-						<attrib name="onUpdate">n</attrib>
-						<attrib name="refTable">0</attrib>
-						<attrib name="type">5</attrib>
-					</attribs>
-					<modsConfig/>
-				</field>
-				<field>
-					<fieldAttribs>
-						<attribs>
-							<attrib name="86">false</attrib>
-							<attrib name="85">false</attrib>
-							<attrib name="84">false</attrib>
-							<attrib name="83">false</attrib>
-							<attrib name="17">true</attrib>
-							<attrib name="16">false</attrib>
-							<attrib name="15">false</attrib>
-							<attrib name="339"/>
-							<attrib name="338">false</attrib>
-							<attrib name="340">false</attrib>
-						</attribs>
-					</fieldAttribs>
-					<attribs>
-						<attrib name="comment"/>
-						<attrib name="matchType">s</attrib>
-						<attrib name="refField">0</attrib>
 						<attrib name="name">paused</attrib>
 						<attrib name="id">78869</attrib>
 						<attrib name="onDelete">n</attrib>
@@ -6952,7 +6903,7 @@ WHERE (trading_system.portfolio_id &lt;&gt; 4 OR trading_system.portfolio_id IS 
 			<query>
 				<attribs>
 					<attrib name="name">Add Column</attrib>
-					<attrib name="sqlCode">alter table portfolio add period_type char(2) not null default &quot;WE&quot;</attrib>
+					<attrib name="sqlCode">alter table trading_system add filtering_period varchar(16) not null</attrib>
 				</attribs>
 				<modsConfig/>
 			</query>
@@ -6966,7 +6917,7 @@ WHERE (trading_system.portfolio_id &lt;&gt; 4 OR trading_system.portfolio_id IS 
 			<query>
 				<attribs>
 					<attrib name="name">Drop column</attrib>
-					<attrib name="sqlCode">ALTER TABLE equity_bar drop column contracts</attrib>
+					<attrib name="sqlCode">ALTER TABLE portfolio drop column run_period</attrib>
 				</attribs>
 				<modsConfig/>
 			</query>
@@ -7047,7 +6998,7 @@ order by t1.entry_date</attrib>
 			<query>
 				<attribs>
 					<attrib name="name">Update</attrib>
-					<attrib name="sqlCode">update trading_system set broker_connection_id=2</attrib>
+					<attrib name="sqlCode">update trading_system set filtering_period = &quot;weekly&quot;</attrib>
 				</attribs>
 				<modsConfig/>
 			</query>
@@ -7061,7 +7012,7 @@ order by t1.entry_date</attrib>
 			<query>
 				<attribs>
 					<attrib name="name">Rename column</attrib>
-					<attrib name="sqlCode">ALTER TABLE trade change column gross_return gross_return_total double</attrib>
+					<attrib name="sqlCode">ALTER TABLE trading_system change column filtering_period sampling_type varchar(16) not null</attrib>
 				</attribs>
 				<modsConfig/>
 			</query>
@@ -7443,64 +7394,6 @@ group by trading_system_id,trade_id</attrib>
 						<attrib name="refField">0</attrib>
 						<attrib name="name">correlation_period</attrib>
 						<attrib name="id">73260</attrib>
-						<attrib name="onDelete">n</attrib>
-						<attrib name="onUpdate">n</attrib>
-						<attrib name="refTable">0</attrib>
-						<attrib name="type">5</attrib>
-					</attribs>
-					<modsConfig/>
-				</field>
-				<field>
-					<fieldAttribs>
-						<attribs>
-							<attrib name="86">false</attrib>
-							<attrib name="85">false</attrib>
-							<attrib name="84">false</attrib>
-							<attrib name="60840">false</attrib>
-							<attrib name="83">false</attrib>
-							<attrib name="17">true</attrib>
-							<attrib name="16">false</attrib>
-							<attrib name="15">false</attrib>
-							<attrib name="339"/>
-							<attrib name="338">false</attrib>
-							<attrib name="340">false</attrib>
-						</attribs>
-					</fieldAttribs>
-					<attribs>
-						<attrib name="comment"/>
-						<attrib name="matchType">s</attrib>
-						<attrib name="refField">0</attrib>
-						<attrib name="name">period_type</attrib>
-						<attrib name="id">79119</attrib>
-						<attrib name="onDelete">n</attrib>
-						<attrib name="onUpdate">n</attrib>
-						<attrib name="refTable">0</attrib>
-						<attrib name="type">23283</attrib>
-					</attribs>
-					<modsConfig/>
-				</field>
-				<field>
-					<fieldAttribs>
-						<attribs>
-							<attrib name="86">false</attrib>
-							<attrib name="85">false</attrib>
-							<attrib name="84">false</attrib>
-							<attrib name="60840">false</attrib>
-							<attrib name="83">false</attrib>
-							<attrib name="17">true</attrib>
-							<attrib name="16">false</attrib>
-							<attrib name="15">false</attrib>
-							<attrib name="339"/>
-							<attrib name="338">false</attrib>
-							<attrib name="340">false</attrib>
-						</attribs>
-					</fieldAttribs>
-					<attribs>
-						<attrib name="comment"/>
-						<attrib name="matchType">s</attrib>
-						<attrib name="refField">0</attrib>
-						<attrib name="name">run_period</attrib>
-						<attrib name="id">73261</attrib>
 						<attrib name="onDelete">n</attrib>
 						<attrib name="onUpdate">n</attrib>
 						<attrib name="refTable">0</attrib>
@@ -9248,6 +9141,35 @@ group by trading_system_id,trade_id</attrib>
 					</attribs>
 					<modsConfig/>
 				</field>
+				<field>
+					<fieldAttribs>
+						<attribs>
+							<attrib name="86">false</attrib>
+							<attrib name="85">false</attrib>
+							<attrib name="84">false</attrib>
+							<attrib name="60840">false</attrib>
+							<attrib name="83">false</attrib>
+							<attrib name="17">true</attrib>
+							<attrib name="16">false</attrib>
+							<attrib name="15">false</attrib>
+							<attrib name="339"/>
+							<attrib name="338">false</attrib>
+							<attrib name="340">false</attrib>
+						</attribs>
+					</fieldAttribs>
+					<attribs>
+						<attrib name="comment"/>
+						<attrib name="matchType">s</attrib>
+						<attrib name="refField">0</attrib>
+						<attrib name="name">sampling_type</attrib>
+						<attrib name="id">79119</attrib>
+						<attrib name="onDelete">n</attrib>
+						<attrib name="onUpdate">n</attrib>
+						<attrib name="refTable">0</attrib>
+						<attrib name="type">8773</attrib>
+					</attribs>
+					<modsConfig/>
+				</field>
 			</table>
 			<table>
 				<vars>
@@ -10958,9 +10880,9 @@ group by trading_system_id,trade_id</attrib>
 					</fieldAttribs>
 					<attribs>
 						<attrib name="comment"/>
-						<attrib name="name">username</attrib>
-						<attrib name="refField">0</attrib>
 						<attrib name="matchType">s</attrib>
+						<attrib name="refField">0</attrib>
+						<attrib name="name">username</attrib>
 						<attrib name="id">80805</attrib>
 						<attrib name="onDelete">n</attrib>
 						<attrib name="onUpdate">n</attrib>
